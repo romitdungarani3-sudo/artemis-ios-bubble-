@@ -154,7 +154,7 @@ class IosBubbleService : Service() {
     private fun sendToArtemis(command: String) {
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                val url = URL("http://127.0.0")
+                val url = URL("http://127.0.0.1:8000/api/run")
                 val conn = url.openConnection() as HttpURLConnection
                 conn.requestMethod = "POST"
                 conn.setRequestProperty("Content-Type", "application/json")
